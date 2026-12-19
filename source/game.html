@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06071a">
+<meta name="description" content="天刑追猎 · 霓虹远征。开进雨夜，横移追击，冲刺反弹。三章十二站，三次分路，挑战好友的驾驶轨迹。">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta property="og:title" content="天刑追猎 · 霓虹远征">
+<meta property="og:description" content="谁能从霓虹前哨冲到黑日之心？点开就能玩。">
+<meta property="og:image" content="__SITE__/cover.jpg">
+<link rel="icon" href="__ICON__">
+<title>天刑追猎 · 霓虹远征</title>
+<style>__STYLE__</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="mark" viewBox="0 0 52 32"><path d="M0 2H49L42 10H29L12 30H1L18 10H7Z" fill="#61fff1"/><path d="M19 30L32 14H43L29 30Z" fill="#ff416e"/></symbol>
+<symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></symbol>
+<symbol id="quiet" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 9l6 6m0-6l-6 6"/></symbol>
+<symbol id="cog" viewBox="0 0 24 24"><path d="M4 7h5m4 0h7M4 17h9m4 0h3"/><circle cx="11" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></symbol>
+<symbol id="camicon" viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v12H3Z"/><circle cx="12" cy="13" r="3"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></symbol>
+<symbol id="pauseicon" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+<symbol id="shareicon" viewBox="0 0 24 24"><path d="M8 12l7-5M8 13l7 4"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/></symbol>
+<symbol id="xicon" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19L19 5"/></symbol>
+<symbol id="bolt" viewBox="0 0 24 24"><path d="M14 2L4 14H11L10 22L20 10H13Z" fill="currentColor" stroke-width="1"/></symbol>
+<symbol id="dashicon" viewBox="0 0 30 24"><path d="M3 4L9 12L3 20M12 4L18 12L12 20M21 4L27 12L21 20" stroke-width="3.7" stroke-linejoin="miter"/></symbol>
+</defs></svg>
+<canvas id="city" aria-hidden="true"></canvas><canvas id="display" aria-hidden="true"></canvas>
+<div id="pad" hidden aria-label="左右滑动驾驶"></div>
+<header id="topline">
+ <div id="brand"><svg viewBox="0 0 52 32"><use href="#mark"/></svg> NIGHT RUN <i>2099</i></div>
+ <div class="row" id="icons">
+ <button id="muter" class="icon" title="静音" aria-label="静音"><svg><use href="#speaker"/></svg></button>
+ <button id="cam" class="icon" title="切换视角 V" aria-label="切换视角" hidden><svg><use href="#camicon"/></svg></button>
+ <button id="opts" class="icon" title="设置" aria-label="设置"><svg><use href="#cog"/></svg></button>
+ <button id="pause" class="icon" title="暂停 P" aria-label="暂停" hidden><svg><use href="#pauseicon"/></svg></button>
+ </div>
+</header>
+<main id="home">
+ <div id="lockup">
+  <div class="eyebrow"><span></span>霓 虹 远 征<span></span></div>
+  <h1>天刑追猎</h1>
+  <div class="subtitle" id="sub">三章 · 十二站 · 一场雨夜追击</div>
+ </div>
+ <div id="launchpad">
+  <div id="normalMenu">
+   <div id="tabs" role="group" aria-label="模式">
+    <button data-m="0" aria-pressed="true">远征</button><button data-m="1">极限</button><button data-m="2">无尽</button>
+   </div>
+   <div id="rule"></div>
+  </div>
+  <div id="duelMenu" hidden></div>
+  <div class="row startrow"><button class="primary" id="launch">开始远征</button>
+  <button class="side" id="invite"><svg><use href="#shareicon"/></svg>邀好友</button></div>
+  <div id="links">
+   <button id="help">怎么玩</button><span></span><button id="records">战绩回放</button><span></span><button id="select">挑战码</button>
+  </div>
+ </div>
+</main>
+<div id="drive" hidden>
+ <div id="steer"><div class="track"><i></i></div><span id="slide">左右滑动</span></div>
+ <div id="powers">
+ <button id="over" class="action" aria-label="超载"><svg><use href="#bolt"/></svg><span>超载<small id="charge">0%</small></span></button>
+ <button id="boost" class="action" aria-label="冲刺"><svg><use href="#dashicon"/></svg><span id="pulse">冲刺</span></button>
+ </div>
+</div>
+<div id="watch" hidden>
+ <div class="row"><span id="reading"></span><input id="seek" type="range" min="0" max="60" step="1" aria-label="回放进度"></div>
+ <div class="row">
+ <button id="play">暂停</button><button id="rate">1×</button>
+ <button id="export">导出竖屏</button><a id="download" hidden download>保存</a><button id="back">退出</button>
+ </div>
+</div>
+<div id="veil" hidden><section id="panel" role="dialog" aria-modal="true" aria-labelledby="headline" tabindex="-1"></section></div>
+<div id="notice" hidden role="status"></div><div id="count" hidden></div>
+<div id="splash"><strong>天刑追猎</strong><span>接入霓虹公路</span><div class="loader"></div></div>
+<noscript>请使用支持 JavaScript 的浏览器打开游戏。</noscript>
+<audio id="music" loop preload="none" playsinline src="__AUDIO__"></audio>
+<script>__APP__</script>
+</body></html>
+//NEXT

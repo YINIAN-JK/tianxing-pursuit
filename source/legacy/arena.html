@@ -1,0 +1,98 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>夜驰 2099 · 天刑追猎</title>
+<style>
+:root{color-scheme:dark;--cyan:#67fff3;--red:#ff315e}
+*{box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#030616;color:#fff;font:16px "Microsoft YaHei",sans-serif;overflow:hidden;touch-action:none}
+canvas,#panel,#touch{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+#display{pointer-events:none}
+button{pointer-events:auto;border:1px solid #acfcff53;color:white;background:#05081bd9;min-height:42px;padding:0 15px;font:bold 14px "Microsoft YaHei";border-radius:3px;cursor:pointer;touch-action:none}
+button:hover,button:focus-visible{border-color:var(--cyan)}
+button:active,[aria-pressed=true]{color:var(--cyan)}
+button:disabled{opacity:.58;cursor:default}
+[hidden]{display:none!important}
+nav,.group,#tools,#controls{display:flex;align-items:center;gap:8px}
+nav{z-index:3;position:fixed;right:3.2vw;top:max(16px,env(safe-area-inset-top));pointer-events:none}
+#panel{z-index:2;background:linear-gradient(90deg,#040519fc 0%,#06031bdf 18%,#05011b69 45%,transparent 72%);display:flex;padding:6vw;align-items:center;pointer-events:none}
+main{max-width:600px}
+h1{margin:12px 0;color:white;letter-spacing:.012em;font-size:clamp(46px,6.1vw,113px);font-style:italic;font-weight:900;line-height:1.17;text-shadow:3px 1px #fb1957,-3px -1px #14e9ff}
+small{color:var(--cyan);font:700 clamp(13px,1.2vw,19px) Consolas,monospace;letter-spacing:.16em}
+#desc{margin:22px 0 31px;color:#efeefa;line-height:1.97;font-size:clamp(14px,1.18vw,21px);text-shadow:0 1px 5px #000}
+#desc b{color:var(--cyan)}
+#desc em{color:#ff7a94;font-style:normal}
+#launch,#boost{font-style:italic;font-weight:900;letter-spacing:.06em;min-width:172px;min-height:54px;font-size:19px;clip-path:polygon(10% 0,100% 0,100% 74%,90% 100%,0 100%,0 28%);color:#040722;background:var(--cyan);border:none}
+#launch:hover{background:white}
+#record{color:#a8bccf;font:14px Consolas,"Microsoft YaHei";margin-top:19px}
+#boost{position:fixed;bottom:max(4vh,env(safe-area-inset-bottom));right:3vw;z-index:1;min-width:138px}
+#boost:disabled{background:#0e112fee;color:var(--cyan)}
+#tools{position:fixed;bottom:4vh;left:50%;transform:translateX(-50%);width:min(94vw,860px);padding:10px;background:#04071ded;border:1px solid #88e6ff50;z-index:4}
+#seek{flex:1;min-width:50px;accent-color:var(--cyan)}
+#reading{font:15px Consolas;color:#aaddff}
+#notice{position:fixed;top:16%;left:50%;transform:translate(-50%);text-align:center;background:#07071bdd;color:var(--cyan);padding:10px 18px;z-index:6}
+@media(max-aspect-ratio:11/10){
+ #panel{background:linear-gradient(#03051bde,transparent 34%,transparent 52%,#040415ce 72%,#040516 93%);padding:0}
+ #intro{position:absolute;top:13%;left:5%;width:90vw;text-align:center}
+ h1{font-size:12vw}
+ #foot{position:absolute;bottom:max(3%,env(safe-area-inset-bottom));left:3%;width:94%;text-align:center}
+ .group{justify-content:center}
+ #desc{font-size:clamp(12px,3.4vw,21px);line-height:1.75;margin-bottom:15px}
+ #record{margin-top:9px;font-size:12px}
+ #launch{min-width:142px;min-height:47px}
+ #tools{flex-wrap:wrap;justify-content:center}
+ #seek{flex-basis:70%}
+ #boost{min-width:130px}
+}
+@media(max-width:650px),(max-height:530px){
+ nav{top:6px;gap:4px}button{padding:0 10px;min-height:35px;font-size:12px}
+ #desc{margin:9px 0 12px}#record{margin-top:6px}
+}
+#record{letter-spacing:.02em} .group{flex-wrap:wrap}
+#download{font-weight:bold;color:var(--cyan);white-space:nowrap;font-size:14px}
+.saving canvas{object-fit:contain}
+.saving #city{background:#04061a}
+.saving #tools{justify-content:center;max-width:380px;bottom:1vh}
+.saving #tools button:disabled,.saving #seek{display:none}
+.saving #cam{pointer-events:auto}
+@media(max-width:900px){#tools{flex-wrap:wrap;justify-content:center}#seek{flex-basis:65%}}
+@media(min-aspect-ratio:11/10) and (max-width:1110px){nav{top:8px;gap:4px}button{font-size:12px;min-height:34px;padding:0 10px}}
+button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+#last,#home{background:transparent;border-color:transparent;color:#dafcff;text-decoration:underline;text-underline-offset:4px}
+#touch{cursor:crosshair}
+#cam{color:#adfff9}
+#tools{font-size:13px}
+@media(max-width:480px){
+ nav{gap:3px}nav button{padding:0 8px}
+ .group{gap:3px}#last,#home{padding:0 6px}
+ #launch{min-width:126px;font-size:17px}
+ #tools{gap:5px;bottom:max(env(safe-area-inset-bottom),12px)}
+ #tools button{padding:0 8px;min-height:40px}
+ #reading{font-size:12px}
+ #seek{flex-basis:57%}
+}
+@media(max-height:490px) and (orientation:landscape){
+ h1{font-size:40px;margin:6px 0}#desc{font-size:13px;line-height:1.65}
+ #launch,#boost{min-height:39px;min-width:126px;font-size:16px}
+ #tools{bottom:2vh;padding:5px;width:min(95vw,700px)}
+}
+</style></head><body>
+<canvas id="city"></canvas><canvas id="display"></canvas><div id="touch"></div>
+<nav><button id="cam" hidden>追车视角</button><button id="muter" aria-pressed="false">声音开</button><button id="pause" hidden>暂停</button><button id="full">全屏</button></nav>
+<div id="panel"><main>
+<div id="intro"><small id="kicker">NIGHT RUN &nbsp; / &nbsp; 2099</small><h1 id="title">天刑追猎</h1></div>
+<div id="foot">
+<div id="desc">65 秒内击毁天刑。<b>对准核心自动开火。</b><br>拖动或按 A / D 转向。<em>红线锁定</em>后横移躲避，<br>或在最后半秒按<b>空格 / 冲刺</b>反弹激光。<br>晶体重置冲刺，每 3 枚修复一格装甲。</div>
+<div class="group"><button id="launch">开始追猎 &nbsp; ❯</button><button id="watch" hidden>回放本局</button><button id="again" hidden>重开</button><button id="last" hidden>上局回放</button><button id="home" hidden>主菜单</button></div>
+<div id="record"></div>
+</div></main></div>
+<button id="boost" hidden>冲刺 ❯❯</button>
+<div id="tools" hidden>
+<input id="seek" aria-label="回放进度" type="range" value="0" step="1"><span id="reading"></span>
+<button id="rate">1×</button><button id="play">暂停</button><button id="export">导出竖屏</button><a id="download" href="#" hidden>保存</a><button id="back">返回</button>
+</div>
+<div id="notice" role="status" hidden></div>
+<audio id="music" loop src="data:audio/mpeg;base64,INSERTTRACK"></audio>
+<script>
+//INSERTJS
+</script></body></html>
+//NEXT
